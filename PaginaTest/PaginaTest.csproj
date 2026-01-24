@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EjercicioObj\EjercicioObj.csproj" />
+    <ProjectReference Include="..\EJERCICIOS BASICO DE FABIAN\EJERCICIOS BASICO DE FABIAN.csproj" />
+  </ItemGroup>
+
+</Project>

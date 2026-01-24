@@ -1,0 +1,35 @@
+﻿@page
+@model PAGINA_TEST.Pages.IndexModel
+
+<h2 class="mt-4">Listado de Usuarios</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Ciudad</th>
+            <td>FechaNacimiento.ToString("dd/MM/yyyy")</td>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model.Usuarios)
+        {
+        <tr>
+            <td>@u.Nombre</td>
+            <td>@u.Correo</td>
+            <td>@u.Ciudad</td>
+            <td>@u.FechaNacimiento.ToString("dd/MM/yyyy")</td>
+
+        </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="/CrearUsuario" class="btn btn-success mt-3">
+    Crear nuevo usuario
+</a>
+
+
+

@@ -2,13 +2,11 @@
 using Datos;
 using EjercicioObj.Entidades;
 
-
-
 namespace Negocio
 {
     public class UsuarioBLL
     {
-        UsuarioDal dal = new UsuarioDal();
+        private UsuarioDal dal = new UsuarioDal();
 
         public void CrearUsuario(Usuario u)
         {
@@ -29,8 +27,8 @@ namespace Negocio
         {
             dal.EliminarUsuario(id);
         }
-
     }
 }
+
 
 

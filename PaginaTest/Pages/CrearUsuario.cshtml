@@ -1,0 +1,109 @@
+﻿@page
+@model PAGINA_TEST.Pages.CrearUsuarioModel
+@{
+    ViewData["Title"] = "Crear Usuario";
+}
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mensaje"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+<form method="post" enctype="multipart/form-data"
+      class="card p-4 shadow mx-auto" style="max-width:600px">
+
+    <h4 class="text-center mb-4">
+        <i class="bi bi-person-plus-fill"></i> Crear Usuario
+    </h4>
+
+    <!-- NOMBRE -->
+    <div class="mb-3">
+        <label>Nombre</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input asp-for="Usuario.Nombre" class="form-control" required />
+        </div>
+    </div>
+
+    <!-- APELLIDO -->
+    <div class="mb-3">
+        <label>Apellido</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+            <input asp-for="Usuario.Apellido" class="form-control" required />
+        </div>
+    </div>
+
+    <!-- CIUDAD -->
+    <div class="mb-3">
+        <label>Ciudad</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+            <input asp-for="Usuario.Ciudad" class="form-control" />
+        </div>
+    </div>
+
+    <!-- TELÉFONO -->
+    <div class="mb-3">
+        <label>Teléfono</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+            <input asp-for="Usuario.Telefono" class="form-control" />
+        </div>
+    </div>
+
+    <!-- CORREO -->
+    <div class="mb-3">
+        <label>Correo</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+            <input asp-for="Usuario.Correo" type="email" class="form-control" />
+        </div>
+    </div>
+
+    <!-- FECHA NACIMIENTO -->
+    <div class="mb-3">
+        <label>Fecha de nacimiento</label>
+        <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+            <input asp-for="Usuario.FechaNacimiento"
+                   type="date"
+                   class="form-control" />
+        </div>
+    </div>
+
+    <!-- FOTO -->
+    <div class="mb-3">
+        <label class="form-label">Foto</label>
+        <div class="input-group">
+            <span class="input-group-text bg-primary text-white">
+                <i class="bi bi-camera-fill"></i>
+            </span>
+            <input asp-for="Foto" type="file" class="form-control" accept="image/*" />
+        </div>
+    </div>
+
+    <!-- ESTADO -->
+    <div class="mb-3">
+        <label>Estado</label>
+        <select asp-for="Usuario.Estado" class="form-select">
+            <option value="true">Activo</option>
+            <option value="false">Inactivo</option>
+        </select>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="text-center">
+        <button type="submit" class="btn btn-primary">
+            <i class="bi bi-save"></i> Guardar usuario
+        </button>
+        <button type="reset" class="btn btn-secondary">
+            <i class="bi bi-arrow-clockwise"></i> Limpiar
+        </button>
+    </div>
+
+</form>
+
+

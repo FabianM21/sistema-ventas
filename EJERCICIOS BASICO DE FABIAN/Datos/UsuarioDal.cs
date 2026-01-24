@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Data;
+﻿using System;
+using System.Collections.Generic;
 using System.Data.SqlClient;
 using EjercicioObj.Entidades;
 
@@ -7,95 +7,118 @@ namespace Datos
 {
     public class UsuarioDal
     {
-        string connectionString = "Server=citara.testaviatur.local;Database=FABIAN;User Id=prueba_net;Password=pruebas;";
+        private string cadenaConexion =
+            "Server=citara.testaviatur.local;Database=FABIAN;User Id=prueba_net;Password=pruebas;";
 
+        // Crear usuario
         public void CrearUsuario(Usuario u)
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(cadenaConexion))
             {
-                SqlCommand cmd = new SqlCommand("sp_CrearEjercicio", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
+                conn.Open(); // Abrir conexión primero
 
-                cmd.Parameters.AddWithValue("@Nombre", u.Nombre);
-                cmd.Parameters.AddWithValue("@Apellido", u.Apellido);
-                cmd.Parameters.AddWithValue("@Ciudad", u.Ciudad);
-                cmd.Parameters.AddWithValue("@Telefono", u.Telefono);
-                cmd.Parameters.AddWithValue("@Correo", u.Correo);
-                cmd.Parameters.AddWithValue("@Edad", u.Edad);
-                cmd.Parameters.AddWithValue("@Estado", u.Estado);
+                string sql = @"INSERT INTO Usuario
+                               (Nombre, Apellido, Ciudad, Correo, Telefono, FechaNacimiento, Estado)
+                               VALUES (@Nombre, @Apellido, @Ciudad, @Correo, @Telefono, @FechaNacimiento, @Estado)";
 
-                conn.Open();
-                cmd.ExecuteNonQuery();
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Nombre", u.Nombre);
+                    cmd.Parameters.AddWithValue("@Apellido", u.Apellido);
+                    cmd.Parameters.AddWithValue("@Ciudad", u.Ciudad);
+                    cmd.Parameters.AddWithValue("@Correo", u.Correo);
+                    cmd.Parameters.AddWithValue("@Telefono", u.Telefono);
+                    cmd.Parameters.AddWithValue("@FechaNacimiento", u.FechaNacimiento);
+                    cmd.Parameters.AddWithValue("@Estado", true);
+
+                    cmd.ExecuteNonQuery(); // Ejecutar correctamente
+                }
             }
         }
 
+        // Listar usuarios
         public List<Usuario> ListarUsuarios()
         {
             List<Usuario> lista = new List<Usuario>();
 
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(cadenaConexion))
             {
-                SqlCommand cmd = new SqlCommand("sp_ListarEjercicios", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
                 conn.Open();
-                SqlDataReader reader = cmd.ExecuteReader();
 
-                while (reader.Read())
+                string query = "SELECT * FROM Usuario"; // mismo nombre de tabla
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                using (SqlDataReader dr = cmd.ExecuteReader())
                 {
-                    Usuario u = new Usuario();
-                    u.Id = (int)reader["Id"];
-                    u.Nombre = reader["Nombre"].ToString();
-                    u.Apellido = reader["Apellido"].ToString();
-                    u.Ciudad = reader["Ciudad"].ToString();
-                    u.Telefono = reader["Telefono"].ToString();
-                    u.Correo = reader["Correo"].ToString();
-                    u.Edad = (int)reader["Edad"];
-                    u.Estado = (bool)reader["Estado"];
-
-                    lista.Add(u);
+                    while (dr.Read())
+                    {
+                        lista.Add(new Usuario
+                        {
+                            Id = (int)dr["Id"],
+                            Nombre = dr["Nombre"].ToString(),
+                            Apellido = dr["Apellido"].ToString(),
+                            Ciudad = dr["Ciudad"].ToString(),
+                            Correo = dr["Correo"].ToString(),
+                            Telefono = dr["Telefono"].ToString(),
+                            FechaNacimiento = (DateTime)dr["FechaNacimiento"],
+                            Estado = (bool)dr["Estado"]
+                        });
+                    }
                 }
             }
 
             return lista;
         }
 
+        // Actualizar usuario
         public void ActualizarUsuario(Usuario u)
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(cadenaConexion))
             {
-                SqlCommand cmd = new SqlCommand("sp_ModificarEjercicio", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@Id", u.Id);
-                cmd.Parameters.AddWithValue("@Nombre", u.Nombre);
-                cmd.Parameters.AddWithValue("@Apellido", u.Apellido);
-                cmd.Parameters.AddWithValue("@Ciudad", u.Ciudad);
-                cmd.Parameters.AddWithValue("@Telefono", u.Telefono);
-                cmd.Parameters.AddWithValue("@Correo", u.Correo);
-                cmd.Parameters.AddWithValue("@Edad", u.Edad);
-                cmd.Parameters.AddWithValue("@Estado", u.Estado);
-
                 conn.Open();
-                cmd.ExecuteNonQuery();
+
+                string query = @"UPDATE Usuario SET
+                                    Nombre=@Nombre,
+                                    Apellido=@Apellido,
+                                    Ciudad=@Ciudad,
+                                    Telefono=@Telefono,
+                                    Correo=@Correo,
+                                    FechaNacimiento=@FechaNacimiento,
+                                    Estado=@Estado
+                                 WHERE Id=@Id";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Id", u.Id);
+                    cmd.Parameters.AddWithValue("@Nombre", u.Nombre);
+                    cmd.Parameters.AddWithValue("@Apellido", u.Apellido);
+                    cmd.Parameters.AddWithValue("@Ciudad", u.Ciudad);
+                    cmd.Parameters.AddWithValue("@Telefono", u.Telefono);
+                    cmd.Parameters.AddWithValue("@Correo", u.Correo);
+                    cmd.Parameters.AddWithValue("@FechaNacimiento", u.FechaNacimiento);
+                    cmd.Parameters.AddWithValue("@Estado", u.Estado);
+
+                    cmd.ExecuteNonQuery();
+                }
             }
         }
 
+        // Eliminar usuario
         public void EliminarUsuario(int id)
         {
-            using (SqlConnection conn = new SqlConnection(connectionString))
+            using (SqlConnection conn = new SqlConnection(cadenaConexion))
             {
-                SqlCommand cmd = new SqlCommand("sp_EliminarEjercicio", conn);
-                cmd.CommandType = CommandType.StoredProcedure;
-
-                cmd.Parameters.AddWithValue("@Id", id);
-
                 conn.Open();
-                cmd.ExecuteNonQuery();
+
+                string query = "DELETE FROM Usuario WHERE Id=@Id";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@Id", id);
+                    cmd.ExecuteNonQuery();
+                }
             }
         }
     }
 }
-
-
 

@@ -9,3 +9,4 @@ C:\Users\fabian.mantilla\source\repos\EJERCICIOS BASICO DE FABIAN\EjercicioObj\o
 C:\Users\fabian.mantilla\source\repos\EJERCICIOS BASICO DE FABIAN\EjercicioObj\obj\Debug\net5.0\EjercicioObj.dll
 C:\Users\fabian.mantilla\source\repos\EJERCICIOS BASICO DE FABIAN\EjercicioObj\obj\Debug\net5.0\ref\EjercicioObj.dll
 C:\Users\fabian.mantilla\source\repos\EJERCICIOS BASICO DE FABIAN\EjercicioObj\obj\Debug\net5.0\EjercicioObj.pdb
+C:\Users\fabian.mantilla\source\repos\EJERCICIOS BASICO DE FABIAN\EjercicioObj\obj\Debug\net5.0\EjercicioObj.csproj.AssemblyReference.cache

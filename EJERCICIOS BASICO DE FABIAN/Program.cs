@@ -71,7 +71,7 @@ namespace EJERCICIOSBASICOSDEFABIAN
             u.Ciudad = LeerSoloLetras("Ciudad");
             u.Telefono = LeerSoloNumeros("Teléfono");
             u.Correo = LeerCorreo("Correo");
-            u.Edad = LeerEntero("Edad");
+            u.FechaNacimiento = LeerFecha("Fecha de Nacimiento (yyyy-MM-dd)");
             u.Estado = LeerEstado("Estado");
 
             bll.CrearUsuario(u);
@@ -82,12 +82,12 @@ namespace EJERCICIOSBASICOSDEFABIAN
         {
             var lista = bll.ListarUsuarios();
 
-            Console.WriteLine("\nID | Nombre | Apellido | Ciudad | Teléfono | Correo | Edad | Estado");
-            Console.WriteLine("------------------------------------------------------------------");
+            Console.WriteLine("\nID | Nombre | Apellido | Ciudad | Teléfono | Correo | FechaNacimiento | Estado");
+            Console.WriteLine("--------------------------------------------------------------------------");
 
             foreach (var u in lista)
             {
-                Console.WriteLine($"{u.Id} | {u.Nombre} | {u.Apellido} | {u.Ciudad} | {u.Telefono} | {u.Correo} | {u.Edad} | {(u.Estado ? "Activo" : "Inactivo")}");
+                Console.WriteLine($"{u.Id} | {u.Nombre} | {u.Apellido} | {u.Ciudad} | {u.Telefono} | {u.Correo} | {u.FechaNacimiento:yyyy-MM-dd} | {(u.Estado ? "Activo" : "Inactivo")}");
             }
         }
 
@@ -101,7 +101,7 @@ namespace EJERCICIOSBASICOSDEFABIAN
             u.Ciudad = LeerSoloLetras("Nueva Ciudad");
             u.Telefono = LeerSoloNumeros("Nuevo Teléfono");
             u.Correo = LeerCorreo("Nuevo Correo");
-            u.Edad = LeerEntero("Nueva Edad");
+            u.FechaNacimiento = LeerFecha("Fecha de Nacimiento (yyyy-MM-dd)");
             u.Estado = LeerEstado("Nuevo Estado");
 
             bll.ActualizarUsuario(u);
@@ -186,6 +186,20 @@ namespace EJERCICIOSBASICOSDEFABIAN
                 if (opcion == "2") return false;
 
                 Console.WriteLine("❌ Solo 1 o 2");
+            }
+        }
+
+        static DateTime LeerFecha(string campo)
+        {
+            while (true)
+            {
+                Console.Write($"{campo}: ");
+                string valor = Console.ReadLine();
+
+                if (DateTime.TryParse(valor, out DateTime fecha))
+                    return fecha;
+
+                Console.WriteLine("❌ Fecha inválida. Use formato yyyy-MM-dd");
             }
         }
     }

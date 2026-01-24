@@ -7,6 +7,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EJERCICIOS BASICO DE FABIAN
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EjercicioObj", "EjercicioObj\EjercicioObj.csproj", "{5D274D06-4B6B-496B-BB2B-ADBBC7404411}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaginaTest", "PaginaTest\PaginaTest.csproj", "{8436372A-546F-47CC-9E87-92172F342CC1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{5D274D06-4B6B-496B-BB2B-ADBBC7404411}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5D274D06-4B6B-496B-BB2B-ADBBC7404411}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5D274D06-4B6B-496B-BB2B-ADBBC7404411}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8436372A-546F-47CC-9E87-92172F342CC1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8436372A-546F-47CC-9E87-92172F342CC1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8436372A-546F-47CC-9E87-92172F342CC1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8436372A-546F-47CC-9E87-92172F342CC1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

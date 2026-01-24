@@ -1,4 +1,6 @@
-﻿namespace EjercicioObj.Entidades
+﻿using System;
+
+namespace EjercicioObj.Entidades
 {
     public class Usuario
     {
@@ -8,7 +10,9 @@
         public string Ciudad { get; set; }
         public string Telefono { get; set; }
         public string Correo { get; set; }
-        public int Edad { get; set; }
+        public DateTime FechaNacimiento { get; set; }
+        public string Foto { get; set; }
         public bool Estado { get; set; }
     }
 }
+
